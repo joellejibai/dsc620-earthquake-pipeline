@@ -1,0 +1,27 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+
+# Raw and generated data
+data/
+proposal_evidence/
+
+# Databases
+*.db
+*.sqlite
+*.duckdb
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+202200482_Project_Proposal.docx
+Proof_50_records.pdf
+Proposal feedback and guidelines.docx
