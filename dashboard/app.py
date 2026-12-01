@@ -83,7 +83,12 @@ def load_dashboard_data():
     return df
 
 
-df = load_dashboard_data()
+if DATABASE_PATH.exists():
+    df = load_dashboard_data()
+else:
+    df = pd.DataFrame(
+        columns=["year", "country", "magnitude_type"]
+    )
 
 years = sorted(df["year"].unique())
 countries = sorted(df["country"].unique())
@@ -1079,4 +1084,10 @@ def reset_filters(n_clicks):
     return [], [], [], 4
 
 if __name__ == "__main__":
+
+    if not DATABASE_PATH.exists():
+        raise FileNotFoundError(
+            "Warehouse not found. Run run_pipeline.py first."
+        )
+
     app.run(debug=False)
