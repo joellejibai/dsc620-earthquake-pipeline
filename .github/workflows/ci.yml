@@ -37,5 +37,10 @@ jobs:
       - name: Verify dependencies
         run: python -m pip check
 
-      - name: Run automated test suite
-        run: python -m pytest tests/ -v --tb=short
+      - name: Run unit and component integration tests
+        run: |
+          python -m pytest tests/ -v --tb=short --ignore=tests/test_end_to_end.py
+
+      - name: Run small end-to-end pipeline
+        run: |
+          python -m pytest tests/test_end_to_end.py -v -s --tb=short
