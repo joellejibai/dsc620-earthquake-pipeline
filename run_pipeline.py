@@ -13,6 +13,7 @@ from src.transform.profiler import run_profiling
 from src.transform.staging import run_staging
 from src.quality.validator import run_validation
 from src.transform.spatial_join import run_spatial_join
+from src.load.loader import load_warehouse
 
 
 def setup_logging():
@@ -96,6 +97,17 @@ def main(skip_extract=False):
         )
 
         # Warehouse loading will be added next
+                # Phase 6: Warehouse loading
+        logger.info("Starting warehouse loading")
+
+        warehouse_summary = load_warehouse()
+
+        logger.info(
+            "Warehouse fact records: %s",
+            warehouse_summary["table_counts"]["fact_earthquake"]
+        )
+
+        logger.info("Warehouse loading phase completed")
 
         end_time = datetime.now(timezone.utc)
 
