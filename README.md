@@ -82,7 +82,8 @@ flowchart TD
 - Generates extraction manifests.
 - Request timeout: 120 seconds.
 - Configured maximum retries: 3.
-- USGS pagination limit: 20,000 records per request.
+- USGS configured pagination limit: 20,000 records,
+  with an operational page size capped at 1,000 records.
 
 ### Transformation
 
@@ -468,7 +469,7 @@ project execution completed on December 1, 2026.
 | Metric | Result |
 |---|---:|
 | Raw USGS earthquake records | 2,335 |
-| Raw GeoNames records | 211,362 |
+| Raw GeoNames records | 211,363 |
 | Eligible populated places | 86,921 |
 | Earthquakes loaded | 2,335 |
 | Matched earthquakes | 2,285 |
