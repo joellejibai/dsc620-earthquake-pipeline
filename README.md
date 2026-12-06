@@ -172,8 +172,7 @@ git clone https://github.com/joellejibai/dsc620-earthquake-pipeline.git
 cd dsc620-earthquake-pipeline
 ```
 
-The repository is private. Access must be granted
-before cloning.
+The repository is public.
 
 ### Create a Virtual Environment
 
